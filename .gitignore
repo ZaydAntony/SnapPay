@@ -1,0 +1,6 @@
+.env
+__pycache__
+pytest.ini
+tests
+.pytest_cache
+node_modules
