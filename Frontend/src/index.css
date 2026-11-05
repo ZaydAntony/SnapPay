@@ -169,3 +169,27 @@ body {
 .text-balance {
   text-wrap: balance;
 }
+
+
+/* Slow, independent floating motion for the decorative payment cards. */
+@keyframes card-float-one {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -13px; }
+}
+@keyframes card-float-two {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 12px; }
+}
+@keyframes card-float-three {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+.card-float-one { animation: card-float-one 5.5s ease-in-out infinite; }
+.card-float-two { animation: card-float-two 6.5s ease-in-out infinite; }
+.card-float-three { animation: card-float-three 5.9s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card-float-one, .card-float-two, .card-float-three {
+    animation: none !important;
+  }
+}
