@@ -40,7 +40,7 @@ function Card({ card, active, onSelect }) {
       onClick={onSelect}
       aria-pressed={active}
       aria-label={`Select ${card.label} card`}
-      className="group relative aspect-[1.62/1] w-[min(76vw,310px)] overflow-hidden rounded-[22px] text-left shadow-[0_26px_55px_-24px_rgba(40,25,10,0.65)] ring-1 ring-black/10 transition-shadow duration-500 hover:shadow-[0_34px_65px_-22px_rgba(40,25,10,0.55)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a77c3e]"
+      className={`group relative aspect-[1.62/1] w-[min(76vw,310px)] overflow-hidden rounded-[22px] text-left shadow-[0_26px_55px_-24px_rgba(40,25,10,0.65)] ring-1 ring-black/10 transition-shadow duration-500 hover:shadow-[0_34px_65px_-22px_rgba(40,25,10,0.55)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a77c3e] ${card.ink}`}
     >
       <div className={`absolute inset-0 bg-gradient-to-br ${card.tone} ${card.ink}`} />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.42)_0%,rgba(255,255,255,0)_42%)]" />
@@ -91,18 +91,18 @@ export default function HeroVisual() {
         {CARDS.map((card, index) => {
           const selected = activeCard === card.id;
           const spread = index - 1;
-          const x = spread * (typeof window !== "undefined" && window.innerWidth >= 1024 ? 112 : 43);
-          const y = Math.abs(spread) * 12 + (selected ? -15 : 0);
-          const rotation = card.angle + (selected ? 0 : spread * 2);
+          const horizontalOffset = spread === 0 ? "0px" : spread < 0 ? "-clamp(42px, 13vw, 112px)" : "clamp(42px, 13vw, 112px)";
+          const rotation = card.angle;
           const scale = selected ? 1.06 : 0.94;
 
           return (
             <div
               key={card.id}
-              className="absolute left-1/2 top-1/2"
+              className="absolute top-1/2"
               style={{
+                left: `calc(50% + ${horizontalOffset})`,
                 zIndex: selected ? 30 : 10 + index,
-                transform: `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${rotation}deg) scale(${scale})`,
+                transform: `translate(-50%, -50%) rotate(${rotation}deg) scale(${scale})`,
                 transition: "transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1)",
               }}
             >
