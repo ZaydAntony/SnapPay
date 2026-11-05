@@ -47,22 +47,26 @@ export default function Landing() {
 
         <HeroNav />
 
-        <div className="relative mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 px-6 pb-12 pt-8 sm:px-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14 lg:px-14 lg:py-12">
-          <div className="float-in max-w-2xl">
+        <div className="relative mx-auto grid w-full max-w-7xl flex-1 items-center gap-8 px-6 pb-12 pt-6 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:px-14 lg:py-12">
+          <div className="float-in order-2 min-w-0 lg:order-1">
+            <HeroVisual />
+          </div>
+
+          <div className="float-in order-1 max-w-2xl lg:order-2">
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-brand-soft sm:text-xs">
-              Simple M-Pesa checkout
+              Payments infrastructure for developers
             </p>
 
-            <h1 className="mt-6 text-balance font-display text-[2.8rem] leading-[1.04] tracking-[-0.045em] text-ink sm:text-6xl lg:text-[4.4rem]">
-              Get paid online.
+            <h1 className="mt-6 text-balance font-display text-[2.8rem] leading-[1.04] tracking-[-0.045em] text-ink sm:text-6xl lg:text-[4.2rem]">
+              Ship payments.
               <br />
-              <span className="font-light italic">Without the hassle.</span>
+              <span className="font-light">Skip the plumbing.</span>
             </h1>
 
             <p className="mt-6 max-w-lg text-base leading-7 text-text-soft sm:text-lg sm:leading-8">
-              Create a checkout link, share it with your customers, and collect
-              payments through an M-Pesa prompt. No code or complicated setup
-              required.
+              Add M-Pesa checkout to your product without wrestling with
+              payment flows, STK callbacks, and transaction handling. Drop in
+              SnapPay's ready-to-use checkout and get back to building.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -74,26 +78,22 @@ export default function Landing() {
               ) : (
                 <>
                   <Button as={Link} to="/register" size="lg">
-                    Create your checkout
+                    Start building
                     <span aria-hidden="true">→</span>
                   </Button>
                   <Link
                     to="/login"
                     className="rounded-lg px-4 py-3 text-sm font-semibold text-ink/70 transition-colors hover:text-ink"
                   >
-                    I already have an account
+                    Log in
                   </Link>
                 </>
               )}
             </div>
 
             <p className="mt-7 text-xs text-ink/50">
-              Works with M-Pesa Daraja and KCB Buni.
+              Ready-to-use checkout · M-Pesa Daraja · Transaction tracking
             </p>
-          </div>
-
-          <div className="float-in min-w-0 lg:pl-2">
-            <HeroVisual />
           </div>
         </div>
       </section>
