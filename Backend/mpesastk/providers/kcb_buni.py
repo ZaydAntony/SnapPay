@@ -4,6 +4,7 @@ import requests
 from django.conf import settings
 from django.urls import reverse
 
+from mpesastk.services.results import parse_stk_callback
 from .base import BaseProvider
 
 
@@ -70,28 +71,5 @@ class KcbBuniProvider(BaseProvider):
         }
 
     def parse_callback(self, payload):
-        # Same stkCallback shape as Daraja — KCB Buni rides the same
-        # M-Pesa rails under the hood.
-        callback = payload["Body"]["stkCallback"]
-        checkout_request_id = callback["CheckoutRequestID"]
-
-        if callback["ResultCode"] == 0:
-            metadata = {
-                item["Name"]: item.get("Value")
-                for item in callback["CallbackMetadata"]["Item"]
-            }
-            return {
-                "checkout_request_id": checkout_request_id,
-                "status": "completed",
-                "receipt_number": metadata.get("MpesaReceiptNumber"),
-                "amount": metadata.get("Amount"),
-                "phone_number": metadata.get("PhoneNumber"),
-            }
-
-        return {
-            "checkout_request_id": checkout_request_id,
-            "status": "failed",
-            "receipt_number": None,
-            "amount": None,
-            "phone_number": None,
-        }
+        # Same stkCallback shape as Daraja: KCB Buni rides the same M-Pesa rails.
+        return parse_stk_callback(payload)

@@ -18,7 +18,6 @@ import dj_database_url
 
 from decimal import Decimal
 
-PLATFORM_FEE_PERCENT = Decimal("5.00")  # 5% to PayFlow, rest to merchant
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -33,6 +32,11 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 ENCRYPTION_KEY=os.getenv("ENCRYPTION_KEY")
 ACCESS_TOKEN_URL=os.getenv("ACCESS_TOKEN_URL")
 STK_PUSH_URL =os.getenv("STK_PUSH_URL")
+# Used to look up a payment's outcome when the callback is late or lost.
+# Defaults to the Daraja query endpoint on the same host as STK_PUSH_URL.
+STK_QUERY_URL = os.getenv("STK_QUERY_URL") or (STK_PUSH_URL or "").replace(
+    "/stkpush/v1/processrequest", "/stkpushquery/v1/query"
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv("DEBUG", "False") == "True"
@@ -55,7 +59,6 @@ INSTALLED_APPS = [
     'corsheaders',
     'mpesastk',
     'profiles',
-    'merchantsplits',
 
 ]
 

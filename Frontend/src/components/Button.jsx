@@ -9,7 +9,7 @@ export default function Button({
   ...props
 }) {
   const base =
-    "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-mango disabled:cursor-not-allowed disabled:opacity-60";
+    "inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-60";
   const sizes = {
     sm: "px-4 py-2 text-xs",
     md: "px-5 py-2.5 text-sm",
@@ -17,10 +17,10 @@ export default function Button({
   };
   const variants = {
     primary:
-      "bg-mango text-ink hover:bg-mango-deep active:scale-[0.98] shadow-[0_8px_24px_-8px_rgba(255,159,28,0.6)]",
-    dark: "bg-ink text-parchment hover:bg-ink-soft active:scale-[0.98]",
+      "bg-brand text-parchment shadow-brand hover:bg-brand-deep active:scale-[0.98]",
+    dark: "bg-white text-ink hover:bg-white/90 active:scale-[0.98]",
     outline:
-      "border border-ink/15 text-text hover:border-ink/40 active:scale-[0.98]",
+      "border border-ink/15 bg-white/50 text-text hover:border-ink/35 hover:bg-white/80 active:scale-[0.98]",
     ghost: "text-text-soft hover:text-text",
     danger: "bg-coral/10 text-coral hover:bg-coral/20 active:scale-[0.98]",
   };

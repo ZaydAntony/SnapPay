@@ -95,7 +95,7 @@ export default function Profiles() {
     <div>
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-display text-3xl italic text-text">Payment profiles</h1>
+          <h1 className="font-display text-3xl text-text">Payment profiles</h1>
           <p className="mt-1 text-sm text-text-soft">
             Connect a till or paybill to your provider's app credentials.
           </p>
@@ -108,7 +108,7 @@ export default function Profiles() {
       {showForm && (
         <form
           onSubmit={onSubmit}
-          className="float-in mt-8 rounded-2xl border border-ink/10 bg-white/50 p-6"
+          className="float-in mt-8 rounded-2xl border border-ink/10 bg-white/60 p-6"
         >
           <div className="mb-5">
             <label className="mb-1.5 block text-xs font-medium text-text-soft">
@@ -124,7 +124,7 @@ export default function Profiles() {
                     "rounded-full px-4 py-2 text-sm font-medium transition-colors " +
                     (form.provider === p.id
                       ? "bg-ink text-parchment"
-                      : "border border-ink/12 text-text-soft hover:border-ink/30")
+                      : "border border-ink/12 text-text-soft hover:border-ink/25")
                   }
                 >
                   {p.label}
@@ -144,7 +144,7 @@ export default function Profiles() {
               <select
                 value={form.short_code_type}
                 onChange={set("short_code_type")}
-                className="w-full rounded-xl border border-ink/12 bg-white px-4 py-3 text-sm outline-none focus:border-jade"
+                className="w-full rounded-xl border border-ink/12 bg-white/60 px-4 py-3 text-sm outline-none focus:border-brand"
               >
                 <option value="till">Till</option>
                 <option value="paybill">Paybill</option>
@@ -187,7 +187,7 @@ export default function Profiles() {
       <div className="mt-8">
         {profiles === null && (
           <div className="flex justify-center py-16">
-            <span className="h-6 w-6 animate-spin rounded-full border-2 border-ink/15 border-t-jade" />
+            <span className="h-6 w-6 animate-spin rounded-full border-2 border-ink/12 border-t-brand" />
           </div>
         )}
 
@@ -197,17 +197,17 @@ export default function Profiles() {
 
         <div className="grid gap-4 md:grid-cols-2">
           {profiles?.map((p) => (
-            <div key={p.id} className="rounded-2xl border border-ink/10 bg-white/50 p-5">
+            <div key={p.id} className="rounded-2xl border border-ink/10 bg-white/60 p-5">
               <div className="flex items-start justify-between">
                 <div>
                   <p className="font-semibold text-text">{p.business_name}</p>
                   <p className="mt-0.5 font-mono text-xs text-text-soft">{p.phone_number}</p>
                 </div>
                 <div className="flex flex-col items-end gap-1">
-                  <span className="rounded-full bg-jade/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-jade-deep">
+                  <span className="rounded-full bg-brand/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-brand-soft">
                     {p.short_code_type}
                   </span>
-                  <span className="rounded-full bg-mango/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-mango-deep">
+                  <span className="rounded-full bg-brand/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-brand-soft">
                     {PROVIDERS.find((prov) => prov.id === p.provider)?.label ?? p.provider}
                   </span>
                 </div>
@@ -232,7 +232,7 @@ function Field({ label, error, ...props }) {
       <label className="mb-1.5 block text-xs font-medium text-text-soft">{label}</label>
       <input
         {...props}
-        className="w-full rounded-xl border border-ink/12 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-jade"
+        className="w-full rounded-xl border border-ink/12 bg-white/60 px-4 py-3 text-sm outline-none transition-colors focus:border-brand"
       />
       {error && <p className="mt-1 text-xs text-coral">{error}</p>}
     </div>
@@ -241,8 +241,8 @@ function Field({ label, error, ...props }) {
 
 export function EmptyState({ onAction }) {
   return (
-    <div className="rounded-2xl border border-dashed border-ink/15 py-16 text-center">
-      <p className="font-display text-2xl italic text-text">Nothing here yet</p>
+    <div className="rounded-2xl border border-dashed border-ink/12 py-16 text-center">
+      <p className="font-display text-2xl text-text">Nothing here yet</p>
       <p className="mx-auto mt-2 max-w-xs text-sm text-text-soft">
         Connect your first payment profile to start creating checkout links.
       </p>

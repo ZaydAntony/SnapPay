@@ -47,13 +47,14 @@ class CustomerCheckoutSerializer(serializers.Serializer):
 class TransactionSerializer(serializers.ModelSerializer):
     class Meta:
         model = Transaction
-        fields=['id','checkout_page','phone_number', 'amount', 'status','paid_at', 'receipt_number', 'created_at']
+        fields=['id','checkout_page','phone_number', 'amount', 'status', 'status_message', 'paid_at', 'receipt_number', 'created_at']
 
         extra_kwargs = {
             "checkout_page": {"read_only": True},
             "phone_number": {"read_only": True},
             "amount": {"read_only": True},
             "status": {"read_only": True},
+            "status_message": {"read_only": True},
             "paid_at": {"read_only": True},
             "receipt_number": {"read_only": True},
             "created_at": {"read_only": True},
@@ -61,11 +62,3 @@ class TransactionSerializer(serializers.ModelSerializer):
 
 
         }
-    
-        
-
-
-
-    
-
-    

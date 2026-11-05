@@ -7,7 +7,7 @@ export default function ProtectedRoute({ children }) {
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-parchment">
-        <span className="h-8 w-8 animate-spin rounded-full border-2 border-ink/20 border-t-jade" />
+        <span className="h-8 w-8 animate-spin rounded-full border-2 border-ink/20 border-t-brand" />
       </div>
     );
   }

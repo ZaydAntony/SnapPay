@@ -5,6 +5,7 @@ from django.conf import settings
 from django.urls import reverse
 from requests.auth import HTTPBasicAuth
 
+from mpesastk.services.results import interpret_result, parse_stk_callback
 from .base import BaseProvider
 
 
@@ -70,25 +71,49 @@ class DarajaProvider(BaseProvider):
         }
 
     def parse_callback(self, payload):
-        callback = payload["Body"]["stkCallback"]
-        checkout_request_id = callback["CheckoutRequestID"]
+        return parse_stk_callback(payload)
 
-        if callback["ResultCode"] == 0:
-            metadata = {
-                item["Name"]: item.get("Value")
-                for item in callback["CallbackMetadata"]["Item"]
-            }
-            return {
-                "checkout_request_id": checkout_request_id,
-                "status": "completed",
-                "receipt_number": metadata.get("MpesaReceiptNumber"),
-                "amount": metadata.get("Amount"),
-                "phone_number": metadata.get("PhoneNumber"),
-            }
+    def query_status(self, profile, checkout_request_id):
+        # STK Push Query: lets us resolve a payment even when the callback never arrives.
+        if not settings.STK_QUERY_URL:
+            return None
 
+        access_token = self._access_token(profile)
+        shortcode = profile.short_code
+        passkey = profile.get_credential("passkey")
+        timestamp = datetime.now().strftime("%Y%m%d%H%M%S")
+        password = base64.b64encode(
+            f"{shortcode}{passkey}{timestamp}".encode()
+        ).decode()
+
+        response = requests.post(
+            settings.STK_QUERY_URL,
+            json={
+                "BusinessShortCode": shortcode,
+                "Password": password,
+                "Timestamp": timestamp,
+                "CheckoutRequestID": checkout_request_id,
+            },
+            headers={
+                "Authorization": f"Bearer {access_token}",
+                "Content-Type": "application/json",
+            },
+            timeout=15,
+        )
+        # Daraja answers with an error while the customer is still mid-prompt.
+        if response.status_code != 200:
+            return None
+        data = response.json()
+        if "ResultCode" not in data:
+            return None
+
+        code = int(data["ResultCode"])
+        status, message = interpret_result(code, data.get("ResultDesc", ""))
         return {
             "checkout_request_id": checkout_request_id,
-            "status": "failed",
+            "status": status,
+            "result_code": code,
+            "message": message,
             "receipt_number": None,
             "amount": None,
             "phone_number": None,

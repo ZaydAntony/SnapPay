@@ -76,17 +76,17 @@ export default function TypewriterCode() {
   }, [phase]);
 
   return (
-    <div className="w-full max-w-md overflow-hidden rounded-2xl border border-parchment/10 bg-ink-soft shadow-2xl">
-      <div className="flex items-center gap-2 border-b border-parchment/10 px-4 py-3">
+    <div className="w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-[#1d1611] shadow-2xl">
+      <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
         <span className="h-2.5 w-2.5 rounded-full bg-coral/70" />
-        <span className="h-2.5 w-2.5 rounded-full bg-mango/70" />
+        <span className="h-2.5 w-2.5 rounded-full bg-gold/80" />
         <span className="h-2.5 w-2.5 rounded-full bg-teal/70" />
-        <span className="ml-2 font-mono text-[11px] text-parchment/40">Checkout.jsx</span>
+        <span className="ml-2 font-mono text-[11px] text-white/40">Checkout.jsx</span>
       </div>
-      <pre className="min-h-[280px] overflow-x-auto px-5 py-5 text-[12.5px] leading-relaxed text-parchment/85">
+      <pre className="min-h-[280px] overflow-x-auto px-5 py-5 text-[12.5px] leading-relaxed text-white/85">
         <code className="font-mono">
           {shown}
-          <span className="animate-pulse text-mango">▍</span>
+          <span className="animate-pulse text-gold">▍</span>
         </code>
       </pre>
     </div>

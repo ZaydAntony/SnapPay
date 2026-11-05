@@ -24,6 +24,8 @@ class Transaction(models.Model):
         ('pending', 'Pending'),
         ('completed', 'Completed'),
         ('failed', 'Failed'),
+        ('cancelled', 'Cancelled'),
+        ('expired', 'Expired'),
     ]
 
     checkout_page=models.ForeignKey(CheckoutPage, on_delete=models.CASCADE, related_name='transactions')
@@ -34,6 +36,9 @@ class Transaction(models.Model):
     status=models.CharField(max_length=50, choices=TRANSACTION_STATUS_CHOICES, default='pending')
     receipt_number=models.CharField(max_length=100, null=True, blank=True)
     paid_at=models.DateTimeField(null=True, blank=True)
+    result_code=models.IntegerField(null=True, blank=True)
+    status_message=models.CharField(max_length=255, blank=True, default='')
+    last_checked_at=models.DateTimeField(null=True, blank=True)
     created_at=models.DateTimeField(auto_now_add=True)
 
 

@@ -31,13 +31,13 @@ export default function PhoneMockup() {
   return (
     <div className="relative flex items-center justify-center">
       {/* ambient ripple rings behind the phone */}
-      <div className="absolute h-40 w-40 rounded-full border border-mango/40 ripple-ring" />
-      <div className="absolute h-40 w-40 rounded-full border border-mango/40 ripple-ring [animation-delay:0.9s]" />
+      <div className="absolute h-40 w-40 rounded-full border border-brand/40 ripple-ring" />
+      <div className="absolute h-40 w-40 rounded-full border border-brand/40 ripple-ring [animation-delay:0.9s]" />
 
       <div className="relative w-[240px] rounded-[2.2rem] border-[6px] border-ink bg-ink shadow-2xl">
         <div className="absolute left-1/2 top-0 h-4 w-20 -translate-x-1/2 rounded-b-xl bg-ink" />
-        <div className="relative h-[440px] w-full overflow-hidden rounded-[1.7rem] bg-gradient-to-b from-ink-soft to-ink px-4 pt-10">
-          <p className="text-center font-mono text-[10px] tracking-widest text-parchment/40">
+        <div className="relative h-[440px] w-full overflow-hidden rounded-[1.7rem] bg-gradient-to-b from-surface to-ink px-4 pt-10">
+          <p className="text-center font-mono text-[10px] tracking-widest text-white/40">
             9:41
           </p>
 
@@ -52,14 +52,14 @@ export default function PhoneMockup() {
             }
           >
             <div className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-jade text-[11px] font-semibold text-parchment">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-[11px] font-semibold text-white">
                 M
               </span>
               <div>
                 <p className="text-[11px] font-semibold text-text">M-PESA</p>
                 <p className="text-[9px] text-text-soft">Payment request</p>
               </div>
-              <span className="ml-auto h-2 w-2 rounded-full bg-mango" />
+              <span className="ml-auto h-2 w-2 rounded-full bg-brand" />
             </div>
             <p className="mt-3 text-[11px] leading-snug text-text">
               Enter M-PESA PIN to pay{" "}
@@ -68,13 +68,13 @@ export default function PhoneMockup() {
             </p>
             <div className="mt-3 flex justify-center gap-2">
               {[0, 1, 2, 3].map((d) => (
-                <span key={d} className="h-2 w-2 rounded-full bg-ink/20" />
+                <span key={d} className="h-2 w-2 rounded-full bg-white/20" />
               ))}
             </div>
           </div>
 
-          <p className="mt-6 text-center font-mono text-[9px] text-parchment/30">
-            sent via PayFlow
+          <p className="mt-6 text-center font-mono text-[9px] text-white/30">
+            sent via SnapPay
           </p>
         </div>
       </div>

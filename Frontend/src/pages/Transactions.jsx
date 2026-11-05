@@ -7,12 +7,16 @@ const FILTERS = [
   { id: "pending", label: "Pending" },
   { id: "completed", label: "Completed" },
   { id: "failed", label: "Failed" },
+  { id: "cancelled", label: "Cancelled" },
+  { id: "expired", label: "Expired" },
 ];
 
 const STATUS_STYLES = {
-  pending: "bg-mango/15 text-mango-deep",
+  pending: "bg-amber-500/15 text-amber-700",
   completed: "bg-teal/15 text-teal",
   failed: "bg-coral/15 text-coral",
+  cancelled: "bg-ink/8 text-text-soft",
+  expired: "bg-ink/8 text-text-soft",
 };
 
 // Transactions move from pending -> completed/failed asynchronously, driven
@@ -67,9 +71,9 @@ export default function Transactions() {
     <div>
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-display text-3xl italic text-text">Transactions</h1>
+          <h1 className="font-display text-2xl text-text">Transactions</h1>
           <p className="mt-1 text-sm text-text-soft">
-            Every STK push sent from your checkout pages, and how it resolved.
+            Every payment request sent from your checkout pages, and how it ended.
           </p>
         </div>
         {lastUpdated && (
@@ -79,13 +83,13 @@ export default function Transactions() {
         )}
       </div>
 
-      <div className="mt-6 flex gap-1 rounded-full bg-ink/5 p-1 w-fit">
+      <div className="mt-6 flex w-fit max-w-full gap-1 overflow-x-auto rounded-lg bg-ink/5 p-1">
         {FILTERS.map((f) => (
           <button
             key={f.id}
             onClick={() => setFilter(f.id)}
             className={
-              "rounded-full px-4 py-1.5 text-xs font-semibold transition-colors " +
+              "shrink-0 rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors " +
               (filter === f.id
                 ? "bg-ink text-parchment"
                 : "text-text-soft hover:text-text")
@@ -96,16 +100,16 @@ export default function Transactions() {
         ))}
       </div>
 
-      <div className="mt-6 overflow-hidden rounded-2xl border border-ink/10 bg-white/50">
+      <div className="mt-6 overflow-hidden rounded-2xl border border-ink/10 bg-white/60">
         {transactions === null && (
           <div className="flex justify-center py-16">
-            <span className="h-6 w-6 animate-spin rounded-full border-2 border-ink/15 border-t-jade" />
+            <span className="h-6 w-6 animate-spin rounded-full border-2 border-ink/12 border-t-brand" />
           </div>
         )}
 
         {transactions?.length === 0 && (
           <div className="py-16 text-center">
-            <p className="font-display text-2xl italic text-text">No transactions yet</p>
+            <p className="font-display text-xl text-text">No transactions yet</p>
             <p className="mx-auto mt-2 max-w-xs text-sm text-text-soft">
               Once someone pays through one of your checkout pages, it'll show up here.
             </p>
@@ -115,7 +119,7 @@ export default function Transactions() {
         {filtered?.length > 0 && (
           <>
             {/* Mobile: stacked cards, nothing to scroll sideways to see */}
-            <div className="divide-y divide-ink/5 md:hidden">
+            <div className="divide-y divide-ink/8 md:hidden">
               {filtered.map((t) => (
                 <div key={t.id} className="p-4">
                   <div className="flex items-start justify-between gap-3">
@@ -138,6 +142,9 @@ export default function Transactions() {
                     <span>{t.phone_number}</span>
                     <span className="font-semibold text-text">KES {t.amount}</span>
                   </div>
+                  {t.status_message && t.status !== "completed" && (
+                    <p className="mt-2 text-xs text-text-soft">{t.status_message}</p>
+                  )}
                   <div className="mt-2 flex items-center justify-between text-xs text-text-soft">
                     <span>{t.receipt_number ?? "No receipt yet"}</span>
                     <span>{new Date(t.created_at).toLocaleString()}</span>
@@ -160,7 +167,7 @@ export default function Transactions() {
               </thead>
               <tbody>
                 {filtered.map((t) => (
-                  <tr key={t.id} className="border-b border-ink/5 last:border-0">
+                  <tr key={t.id} className="border-b border-ink/6 last:border-0">
                     <td className="px-5 py-3 font-medium text-text">
                       {pageTitles[t.checkout_page] ?? `Page #${t.checkout_page}`}
                     </td>
@@ -168,6 +175,7 @@ export default function Transactions() {
                     <td className="px-5 py-3 font-mono text-text">KES {t.amount}</td>
                     <td className="px-5 py-3">
                       <span
+                        title={t.status_message || undefined}
                         className={
                           "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold capitalize " +
                           STATUS_STYLES[t.status]
@@ -178,6 +186,11 @@ export default function Transactions() {
                         )}
                         {t.status}
                       </span>
+                      {t.status_message && t.status !== "completed" && (
+                        <p className="mt-1 max-w-[220px] text-[11px] leading-snug text-text-soft">
+                          {t.status_message}
+                        </p>
+                      )}
                     </td>
                     <td className="px-5 py-3 font-mono text-xs text-text-soft">
                       {t.receipt_number ?? "—"}

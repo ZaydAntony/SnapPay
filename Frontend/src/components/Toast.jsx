@@ -26,7 +26,7 @@ export function ToastProvider({ children }) {
                 ? "border-coral/30 bg-coral/10 text-coral"
                 : t.tone === "success"
                 ? "border-teal/30 bg-teal/10 text-teal"
-                : "border-ink/10 bg-ink text-parchment")
+                : "border-white/10 bg-surface text-white")
             }
           >
             {t.message}

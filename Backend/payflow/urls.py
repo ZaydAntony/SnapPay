@@ -22,6 +22,5 @@ urlpatterns = [
     path("auth/", include("djoser.urls")),
     path("auth/", include("djoser.urls.jwt")),
     path("api/v1/", include("mpesastk.urls")),
-    path("api/v1/", include("merchantsplits.urls")),
     
 ]

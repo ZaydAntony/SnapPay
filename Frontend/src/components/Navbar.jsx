@@ -1,27 +1,26 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import Button from "./Button";
+import Logo from "./Logo";
 
 export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/8 bg-parchment/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <Link to="/" className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink">
-            <span className="h-2.5 w-2.5 rounded-full bg-mango" />
-          </span>
-          <span className="font-display text-xl italic">PayFlow</span>
+    <header className="sticky top-0 z-40 border-b border-ink/10 bg-parchment/80 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-6">
+        <Link to="/" className="text-text">
+          <Logo />
         </Link>
 
         <nav className="hidden items-center gap-8 text-sm font-medium text-text-soft md:flex">
-          <a href="/#how" className="hover:text-text">Components</a>
-          <a href="/#pricing" className="hover:text-text">Pricing</a>
+          <a href="/#features" className="transition-colors hover:text-text">Features</a>
+          <a href="/#how" className="transition-colors hover:text-text">How it works</a>
+          <a href="/#developers" className="transition-colors hover:text-text">Developers</a>
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           {user ? (
             <>
               <Button as={Link} to="/dashboard" variant="outline" size="sm">
@@ -30,6 +29,7 @@ export default function Navbar() {
               <Button
                 variant="ghost"
                 size="sm"
+                className="hidden sm:inline-flex"
                 onClick={() => {
                   logout();
                   navigate("/");

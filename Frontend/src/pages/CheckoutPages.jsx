@@ -106,7 +106,7 @@ export default function CheckoutPages() {
     <div>
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-display text-3xl italic text-text">Checkout pages</h1>
+          <h1 className="font-display text-3xl text-text">Checkout pages</h1>
           <p className="mt-1 text-sm text-text-soft">
             Shareable links that trigger an STK push when a customer pays.
           </p>
@@ -117,13 +117,13 @@ export default function CheckoutPages() {
       </div>
 
       {profiles.length === 0 && pages !== null && (
-        <p className="mt-6 rounded-xl bg-mango/10 px-4 py-3 text-sm text-mango-deep">
+        <p className="mt-6 rounded-xl bg-brand/10 px-4 py-3 text-sm text-brand-soft">
           Connect a payment profile first — checkout pages need one to know where the money goes.
         </p>
       )}
 
       {showForm && (
-        <form onSubmit={onSubmit} className="float-in mt-8 rounded-2xl border border-ink/10 bg-white/50 p-6">
+        <form onSubmit={onSubmit} className="float-in mt-8 rounded-2xl border border-ink/10 bg-white/60 p-6">
           <div className="grid gap-4 md:grid-cols-2">
             <div>
               <label className="mb-1.5 block text-xs font-medium text-text-soft">
@@ -133,7 +133,7 @@ export default function CheckoutPages() {
                 required
                 value={form.profile}
                 onChange={set("profile")}
-                className="w-full rounded-xl border border-ink/12 bg-white px-4 py-3 text-sm outline-none focus:border-jade"
+                className="w-full rounded-xl border border-ink/12 bg-white/60 px-4 py-3 text-sm outline-none focus:border-brand"
               >
                 <option value="" disabled>Select a profile</option>
                 {profiles.map((p) => (
@@ -150,7 +150,7 @@ export default function CheckoutPages() {
               <select
                 value={form.page_type}
                 onChange={set("page_type")}
-                className="w-full rounded-xl border border-ink/12 bg-white px-4 py-3 text-sm outline-none focus:border-jade"
+                className="w-full rounded-xl border border-ink/12 bg-white/60 px-4 py-3 text-sm outline-none focus:border-brand"
               >
                 <option value="fixed">Fixed amount</option>
                 <option value="flexible">Flexible (customer sets amount)</option>
@@ -173,7 +173,7 @@ export default function CheckoutPages() {
                 value={form.description}
                 onChange={set("description")}
                 rows={3}
-                className="w-full rounded-xl border border-ink/12 bg-white px-4 py-3 text-sm outline-none focus:border-jade"
+                className="w-full rounded-xl border border-ink/12 bg-white/60 px-4 py-3 text-sm outline-none focus:border-brand"
               />
               {errors.description?.[0] && <p className="mt-1 text-xs text-coral">{errors.description[0]}</p>}
             </div>
@@ -206,7 +206,7 @@ export default function CheckoutPages() {
       <div className="mt-8">
         {pages === null && (
           <div className="flex justify-center py-16">
-            <span className="h-6 w-6 animate-spin rounded-full border-2 border-ink/15 border-t-jade" />
+            <span className="h-6 w-6 animate-spin rounded-full border-2 border-ink/12 border-t-brand" />
           </div>
         )}
 
@@ -219,7 +219,7 @@ export default function CheckoutPages() {
             <div
               key={page.id}
               className={
-                "rounded-2xl border border-ink/10 bg-white/50 p-5 " +
+                "rounded-2xl border border-ink/10 bg-white/60 p-5 " +
                 (expandedId === page.id ? "md:col-span-2" : "")
               }
             >
@@ -228,7 +228,7 @@ export default function CheckoutPages() {
                   <p className="truncate font-semibold text-text">{page.title}</p>
                   <p className="mt-0.5 line-clamp-2 text-xs text-text-soft">{page.description}</p>
                 </div>
-                <span className="ml-3 shrink-0 rounded-full bg-jade/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-jade-deep">
+                <span className="ml-3 shrink-0 rounded-full bg-brand/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-brand-soft">
                   {page.page_type}
                 </span>
               </div>
@@ -242,7 +242,7 @@ export default function CheckoutPages() {
               <div className="mt-4 flex items-center gap-2">
                 <button
                   onClick={() => copyLink(page)}
-                  className="rounded-full bg-ink px-3.5 py-1.5 text-xs font-semibold text-parchment hover:bg-ink-soft"
+                  className="rounded-full bg-brand px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-brand-deep"
                 >
                   {copiedId === page.id ? "Copied ✓" : "Copy link"}
                 </button>
@@ -250,7 +250,7 @@ export default function CheckoutPages() {
                   href={checkoutLink(page)}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-xs font-medium text-jade-deep hover:underline"
+                  className="text-xs font-medium text-brand-soft hover:underline"
                 >
                   Open
                 </a>
@@ -258,7 +258,7 @@ export default function CheckoutPages() {
                   onClick={() =>
                     setExpandedId(expandedId === page.id ? null : page.id)
                   }
-                  className="text-xs font-medium text-mango-deep hover:underline"
+                  className="text-xs font-medium text-brand-soft hover:underline"
                 >
                   {expandedId === page.id ? "Hide code" : "</> Get code"}
                 </button>
@@ -289,7 +289,7 @@ function Field({ label, error, ...props }) {
       <label className="mb-1.5 block text-xs font-medium text-text-soft">{label}</label>
       <input
         {...props}
-        className="w-full rounded-xl border border-ink/12 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-jade"
+        className="w-full rounded-xl border border-ink/12 bg-white/60 px-4 py-3 text-sm outline-none transition-colors focus:border-brand"
       />
       {error && <p className="mt-1 text-xs text-coral">{error}</p>}
     </div>

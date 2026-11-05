@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../components/Toast";
 import Button from "../components/Button";
+import Logo from "../components/Logo";
 
 export default function Register() {
   const { register } = useAuth();
@@ -43,19 +44,18 @@ export default function Register() {
   const fieldError = (key) => errors[key]?.[0];
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-ink px-6 py-16">
-      <div className="float-in w-full max-w-md">
-        <Link to="/" className="mb-8 flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-mango">
-            <span className="h-2.5 w-2.5 rounded-full bg-ink" />
-          </span>
-          <span className="font-display text-xl italic text-parchment">PayFlow</span>
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-parchment px-5 py-10">
+      <div className="glow-hero glow-fade pointer-events-none absolute inset-x-0 top-0 h-[520px]" />
+      <div className="grid-bg pointer-events-none absolute inset-x-0 top-0 h-[520px]" />
+      <div className="glass float-in relative w-full max-w-md rounded-2xl p-7 shadow-[0_30px_80px_-30px_rgba(80,52,20,0.4)] sm:p-8">
+        <Link to="/" className="mb-8 inline-block text-text">
+          <Logo />
         </Link>
 
-        <h1 className="font-display text-3xl italic text-parchment">
+        <h1 className="font-display text-3xl text-text">
           Create your account
         </h1>
-        <p className="mt-2 text-sm text-parchment/60">
+        <p className="mt-2 text-sm text-text-soft">
           Takes a minute. You'll connect your Daraja app next.
         </p>
 
@@ -79,9 +79,9 @@ export default function Register() {
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-parchment/60">
+        <p className="mt-6 text-center text-sm text-text-soft">
           Already have an account?{" "}
-          <Link to="/login" className="font-semibold text-mango">
+          <Link to="/login" className="font-semibold text-brand-soft">
             Log in
           </Link>
         </p>
@@ -93,12 +93,12 @@ export default function Register() {
 function Field({ label, error, ...props }) {
   return (
     <div>
-      <label className="mb-1.5 block text-xs font-medium text-parchment/70">
+      <label className="mb-1.5 block text-xs font-medium text-text-soft">
         {label}
       </label>
       <input
         {...props}
-        className="w-full rounded-xl border border-parchment/15 bg-ink-soft px-4 py-3 text-sm text-parchment outline-none transition-colors focus:border-mango"
+        className="w-full rounded-xl border border-ink/12 bg-white/70 px-4 py-3 text-sm text-text outline-none transition-colors focus:border-brand focus:ring-2 focus:ring-brand/25"
       />
       {error && <p className="mt-1 text-xs text-coral">{error}</p>}
     </div>

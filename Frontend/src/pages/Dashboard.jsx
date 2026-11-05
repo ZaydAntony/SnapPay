@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { NavLink, Outlet, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import Logo from "../components/Logo";
 
 const NAV = [
   { to: "/dashboard", label: "Payment profiles", end: true },
   { to: "/dashboard/checkout-pages", label: "Checkout pages" },
   { to: "/dashboard/transactions", label: "Transactions" },
-  { to: "/dashboard/wallet", label: "Wallet" },
   { to: "/dashboard/account", label: "Account" },
 ];
 
@@ -15,14 +15,12 @@ export default function Dashboard() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-parchment">
+    <div className="relative min-h-screen bg-parchment">
+      <div className="glow-soft pointer-events-none absolute inset-x-0 top-0 h-72" />
       {/* Mobile top bar — only shows below md, replaces the sidebar's logo row */}
       <div className="flex items-center justify-between border-b border-ink/8 bg-parchment px-4 py-3 md:hidden">
-        <Link to="/" className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink">
-            <span className="h-2.5 w-2.5 rounded-full bg-mango" />
-          </span>
-          <span className="font-display text-xl italic text-text">PayFlow</span>
+        <Link to="/" className="text-text">
+          <Logo />
         </Link>
         <button
           onClick={() => setSidebarOpen(true)}
@@ -43,21 +41,18 @@ export default function Dashboard() {
         />
       )}
 
-      <div className="mx-auto flex max-w-6xl gap-8 px-4 py-6 md:px-6 md:py-10">
+      <div className="relative mx-auto flex max-w-6xl gap-8 px-4 py-6 md:px-6 md:py-10">
         <aside
           className={
-            "fixed inset-y-0 left-0 z-50 flex w-72 flex-col bg-parchment px-6 py-6 shadow-2xl transition-transform duration-300 ease-out " +
-            "md:static md:z-auto md:w-56 md:shrink-0 md:translate-x-0 md:bg-transparent md:px-0 md:py-0 md:shadow-none " +
+            "fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-ink/8 bg-parchment px-6 py-6 shadow-2xl transition-transform duration-300 ease-out " +
+            "md:static md:z-auto md:border-r-0 md:w-56 md:shrink-0 md:translate-x-0 md:bg-transparent md:px-0 md:py-0 md:shadow-none " +
             (sidebarOpen ? "translate-x-0" : "-translate-x-full")
           }
         >
           <div className="flex items-center justify-between md:mb-8">
-            <Link to="/" className="flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink">
-                <span className="h-2.5 w-2.5 rounded-full bg-mango" />
-              </span>
-              <span className="font-display text-xl italic text-text">PayFlow</span>
-            </Link>
+            <Link to="/" className="text-text">
+          <Logo />
+        </Link>
             <button
               onClick={() => setSidebarOpen(false)}
               aria-label="Close menu"

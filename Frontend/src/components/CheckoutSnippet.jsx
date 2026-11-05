@@ -24,9 +24,9 @@ export default function CheckoutSnippet({ page }) {
   };
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-parchment/10 bg-ink-soft">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-parchment/10 px-4 py-3">
-        <div className="flex items-center gap-1 rounded-full bg-parchment/5 p-1">
+    <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#1d1611]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
+        <div className="flex items-center gap-1 rounded-full bg-white/5 p-1">
           {MODES.map((m) => (
             <button
               key={m.id}
@@ -34,8 +34,8 @@ export default function CheckoutSnippet({ page }) {
               className={
                 "rounded-full px-3 py-1 font-mono text-[10px] font-semibold transition-colors " +
                 (mode === m.id
-                  ? "bg-mango text-ink"
-                  : "text-parchment/60 hover:text-parchment")
+                  ? "bg-gold text-[#1d1611]"
+                  : "text-white/60 hover:text-white")
               }
             >
               {m.label}
@@ -51,8 +51,8 @@ export default function CheckoutSnippet({ page }) {
               className={
                 "rounded-md px-2.5 py-1 font-mono text-[10px] font-semibold uppercase transition-colors " +
                 (framework === t
-                  ? "bg-parchment/15 text-parchment"
-                  : "text-parchment/50 hover:text-parchment/80")
+                  ? "bg-white/15 text-white"
+                  : "text-white/50 hover:text-white/80")
               }
             >
               {t === "html" ? "HTML" : "React"}
@@ -60,19 +60,19 @@ export default function CheckoutSnippet({ page }) {
           ))}
           <button
             onClick={copy}
-            className="ml-2 rounded-md bg-parchment/10 px-2.5 py-1 font-mono text-[10px] font-medium text-parchment/80 transition-colors hover:bg-parchment/20"
+            className="ml-2 rounded-md bg-white/10 px-2.5 py-1 font-mono text-[10px] font-medium text-white/80 transition-colors hover:bg-white/20"
           >
             {copied ? "Copied ✓" : "Copy"}
           </button>
         </div>
       </div>
 
-      <pre className="overflow-x-auto px-5 py-4 text-[11.5px] leading-relaxed text-parchment/85">
+      <pre className="overflow-x-auto px-5 py-4 text-[11.5px] leading-relaxed text-white/85">
         <code className="font-mono">{code}</code>
       </pre>
 
       {mode === "inline" && (
-        <p className="border-t border-parchment/10 px-5 py-2.5 font-mono text-[10px] text-parchment/40">
+        <p className="border-t border-white/10 px-5 py-2.5 font-mono text-[10px] text-white/40">
           Needs CORS enabled on the backend for the domain you paste this into.
         </p>
       )}
@@ -125,13 +125,13 @@ function getSnippet({ page, framework, mode }) {
     : null;
 
   if (framework === "html") {
-    return `<form id="payflow-form">
+    return `<form id="snappay-form">
   <input id="phone" type="tel" placeholder="07XXXXXXXX" required />
 ${isApi ? `  <input id="amount" type="number" placeholder="Amount (KES)" required />\n` : ""}  <button type="submit">Pay with M-Pesa</button>
 </form>
 
 <script>
-  document.getElementById('payflow-form').addEventListener('submit', async (e) => {
+  document.getElementById('snappay-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const res = await fetch("${url}", {
       method: "POST",

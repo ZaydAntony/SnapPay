@@ -106,12 +106,10 @@ export const updateCheckoutPage = (id, payload) => client.patch(`/api/v1/checkou
 
 // ---- Public checkout (no auth) ----
 export const getPublicCheckout = (publicId) => client.get(`/api/v1/pay/${publicId}/`);
+export const getPaymentStatus = (publicId, checkoutRequestId) =>
+  client.get(`/api/v1/pay/${publicId}/status/${checkoutRequestId}/`);
 export const submitStkPush = (publicId, payload) => client.post(`/api/v1/pay/${publicId}/`, payload);
 
 // ---- Transactions (read-only) ----
 export const listTransactions = () => client.get("/api/v1/transactions/");
 export const getTransaction = (id) => client.get(`/api/v1/transactions/${id}/`);
-// ---- Merchant wallet ----
-export const getWallet = (profileId) => client.get(`/api/v1/wallet/${profileId}/`);
-export const withdrawWallet = (profileId) => client.post(`/api/v1/wallet/${profileId}/withdraw/`);
-export const getWalletTable = () => client.get("/api/v1/wallet/table/");

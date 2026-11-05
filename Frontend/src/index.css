@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  /* Color tokens — "money in motion" palette, grounded in mobile money + the Kenyan landscape */
-  --color-ink: #0e2a22; /* deep forest — dashboard chrome, dark sections */
-  --color-ink-soft: #16362c; /* raised panels on dark */
-  --color-parchment: #f5f1e6; /* warm paper — light bg, cards */
-  --color-parchment-dim: #ebe5d4;
-  --color-jade: #1f6f54; /* primary brand — buttons, links */
-  --color-jade-deep: #164f3c;
-  --color-mango: #ff9f1c; /* signature accent — CTA, live pulse, notification */
-  --color-mango-deep: #e8890a;
-  --color-teal: #3fa796; /* success / paid */
-  --color-coral: #e8553d; /* error / failed */
-  --color-text: #16241e; /* ink-tinted near-black, on parchment */
-  --color-text-soft: #4a5a52;
+  /* Warm beige luxury: champagne canvas, espresso ink, antique-gold accents. */
+  --color-ink: #2a2019; /* espresso */
+  --color-ink-soft: #3a2d24;
+  --color-parchment: #f1eadc; /* page background */
+  --color-surface: #fbf8f1; /* ivory panels */
+  --color-brand: #2a2019; /* primary buttons */
+  --color-brand-deep: #3d3027;
+  --color-brand-soft: #96702f; /* antique gold, accent text */
+  --color-gold: #c9a15f;
+  --color-teal: #2e7d5b; /* success */
+  --color-coral: #b3443c; /* error */
+  --color-text: #231a14;
+  --color-text-soft: #6f6256;
 
-  --font-display: "Instrument Serif", "Georgia", serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
@@ -28,16 +28,17 @@ body {
   font-family: var(--font-body);
   background-color: var(--color-parchment);
   color: var(--color-text);
+  color-scheme: light;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background-color: var(--color-mango);
+  background-color: var(--color-gold);
   color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-mango);
+  outline: 2px solid var(--color-gold);
   outline-offset: 2px;
 }
 
@@ -117,6 +118,53 @@ body {
     transform: translate(-15px, 20px) scale(0.95);
   }
 }
+
+/* Headings: plain sans, never italic serif. Unlayered so it wins over utilities. */
+.font-display {
+  font-style: normal !important;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* ---- Beige luxury effects ---- */
+.glow-hero {
+  background:
+    radial-gradient(55% 60% at 8% 105%, rgba(201, 161, 95, 0.38), transparent 70%),
+    radial-gradient(45% 55% at 95% 0%, rgba(255, 255, 255, 0.85), transparent 70%),
+    radial-gradient(40% 45% at 60% 110%, rgba(217, 184, 119, 0.25), transparent 70%);
+}
+.glow-fade {
+  -webkit-mask-image: linear-gradient(#000 50%, transparent);
+  mask-image: linear-gradient(#000 50%, transparent);
+}
+.glow-soft {
+  background: radial-gradient(55% 60% at 50% 0%, rgba(201, 161, 95, 0.2), transparent 70%);
+}
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(42, 32, 25, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(42, 32, 25, 0.075) 1px, transparent 1px);
+  background-size: 52px 52px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 30%, transparent 88%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 30%, transparent 88%);
+}
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.5));
+  border: 1px solid rgba(42, 32, 25, 0.1);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.text-fade { color: var(--color-ink); }
+.shadow-brand {
+  box-shadow: 0 12px 30px -12px rgba(42, 32, 25, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.drift { animation: drift 6s ease-in-out infinite; }
+.drift-slow { animation: drift 8s ease-in-out infinite; animation-delay: -2s; }
 
 .text-balance {
   text-wrap: balance;

@@ -84,19 +84,19 @@ export default function Account() {
   if (!user) {
     return (
       <div className="flex justify-center py-16">
-        <span className="h-6 w-6 animate-spin rounded-full border-2 border-ink/15 border-t-jade" />
+        <span className="h-6 w-6 animate-spin rounded-full border-2 border-ink/12 border-t-brand" />
       </div>
     );
   }
 
   return (
     <div className="max-w-xl">
-      <h1 className="font-display text-3xl italic text-text">Account</h1>
+      <h1 className="font-display text-3xl text-text">Account</h1>
       <p className="mt-1 text-sm text-text-soft">
-        Manage the details tied to your PayFlow login.
+        Manage the details tied to your SnapPay login.
       </p>
 
-      <form onSubmit={onSaveProfile} className="mt-8 rounded-2xl border border-ink/10 bg-white/50 p-6">
+      <form onSubmit={onSaveProfile} className="mt-8 rounded-2xl border border-ink/10 bg-white/60 p-6">
         <h2 className="font-semibold text-text">Profile details</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           <Field label="First name" value={form.first_name} onChange={set("first_name")} error={profileErrors.first_name?.[0]} />
@@ -109,7 +109,7 @@ export default function Account() {
         </Button>
       </form>
 
-      <form onSubmit={onChangePassword} className="mt-6 rounded-2xl border border-ink/10 bg-white/50 p-6">
+      <form onSubmit={onChangePassword} className="mt-6 rounded-2xl border border-ink/10 bg-white/60 p-6">
         <h2 className="font-semibold text-text">Change password</h2>
         <div className="mt-4 grid gap-4">
           <Field
@@ -151,7 +151,7 @@ function Field({ label, error, ...props }) {
       <label className="mb-1.5 block text-xs font-medium text-text-soft">{label}</label>
       <input
         {...props}
-        className="w-full rounded-xl border border-ink/12 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-jade"
+        className="w-full rounded-xl border border-ink/12 bg-white/60 px-4 py-3 text-sm outline-none transition-colors focus:border-brand"
       />
       {error && <p className="mt-1 text-xs text-coral">{error}</p>}
     </div>
