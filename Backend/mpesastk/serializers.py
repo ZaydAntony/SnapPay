@@ -58,7 +58,4 @@ class TransactionSerializer(serializers.ModelSerializer):
             "paid_at": {"read_only": True},
             "receipt_number": {"read_only": True},
             "created_at": {"read_only": True},
-
-
-
         }
