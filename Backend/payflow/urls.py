@@ -16,8 +16,13 @@ Including another URLconf
 """
 from django.contrib import admin  # type: ignore[import]
 from django.urls import path, include
+from django.http import JsonResponse
+
+def health(request):
+    return JsonResponse({"status": "Server is running"})
 
 urlpatterns = [
+    path("",health),
     path('admin/', admin.site.urls),
     path("auth/", include("djoser.urls")),
     path("auth/", include("djoser.urls.jwt")),
