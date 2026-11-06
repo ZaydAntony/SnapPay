@@ -171,25 +171,35 @@ body {
 }
 
 
-/* Slow, independent floating motion for the decorative payment cards. */
-@keyframes card-float-one {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -13px; }
+
+
+/* Three portrait payment cards continuously cross and exchange places. */
+@keyframes shuffle-cards {
+  0%, 100% {
+    transform: translate(-50%, -50%) translateX(calc(-1 * var(--shuffle-distance))) rotate(-13deg) scale(.94);
+  }
+  30% {
+    transform: translate(-50%, -50%) translateX(0) rotate(0deg) scale(1.04);
+  }
+  63% {
+    transform: translate(-50%, -50%) translateX(var(--shuffle-distance)) rotate(13deg) scale(.94);
+  }
 }
-@keyframes card-float-two {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 12px; }
+.shuffle-card-a,
+.shuffle-card-b,
+.shuffle-card-c {
+  animation: shuffle-cards 12s cubic-bezier(.45, 0, .35, 1) infinite;
+  will-change: transform;
 }
-@keyframes card-float-three {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -10px; }
-}
-.card-float-one { animation: card-float-one 5.5s ease-in-out infinite; }
-.card-float-two { animation: card-float-two 6.5s ease-in-out infinite; }
-.card-float-three { animation: card-float-three 5.9s ease-in-out infinite; }
+.shuffle-card-a { --shuffle-distance: clamp(66px, 14vw, 142px); animation-delay: 0s; }
+.shuffle-card-b { --shuffle-distance: clamp(66px, 14vw, 142px); animation-delay: -4s; }
+.shuffle-card-c { --shuffle-distance: clamp(66px, 14vw, 142px); animation-delay: -8s; }
 
 @media (prefers-reduced-motion: reduce) {
-  .card-float-one, .card-float-two, .card-float-three {
+  .shuffle-card-a, .shuffle-card-b, .shuffle-card-c {
     animation: none !important;
   }
+  .shuffle-card-a { transform: translate(-50%, -50%) translateX(calc(-1 * var(--shuffle-distance))) rotate(-13deg); }
+  .shuffle-card-b { transform: translate(-50%, -50%); }
+  .shuffle-card-c { transform: translate(-50%, -50%) translateX(var(--shuffle-distance)) rotate(13deg); }
 }
