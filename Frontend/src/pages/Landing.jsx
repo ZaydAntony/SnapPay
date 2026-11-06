@@ -40,8 +40,8 @@ export default function Landing() {
   const { user } = useAuth();
 
   return (
-    <main className="min-h-screen bg-parchment p-2.5 sm:p-4">
-      <section className="relative flex min-h-[calc(100svh-1.25rem)] flex-col overflow-hidden rounded-[26px] border border-ink/10 bg-[#f8f2e6] shadow-[0_40px_100px_-50px_rgba(80,52,20,0.35)] sm:min-h-[calc(100svh-2rem)] sm:rounded-[32px]">
+    <main className="min-h-screen bg-parchment">
+      <section className="relative flex min-h-screen flex-col overflow-hidden bg-parchment">
         <div className="glow-hero pointer-events-none absolute inset-0" />
         <div className="grid-bg pointer-events-none absolute inset-0" />
 
